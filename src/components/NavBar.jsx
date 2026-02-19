@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import CartWidget from "./CartWidget";
 
+
 const NavBar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-transparent px-4 py-3">
@@ -15,20 +16,37 @@ const NavBar = () => {
               Home
             </NavLink>
           </li>
+<NavLink className="nav-link text-white fw-semibold" to="/entornos">
+  Todos
+</NavLink>
+
+          
+          <li className="nav-item">
+            <NavLink className="nav-link text-white fw-semibold" to="/category/educacion">
+              Educación
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink className="nav-link text-white fw-semibold" to="/category/empresas">
+              Empresas
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink className="nav-link text-white fw-semibold" to="/category/eventos">
+              Eventos
+            </NavLink>
+          </li>
 
           <li className="nav-item">
-            <NavLink className="nav-link text-white fw-semibold" to="/category/entornos">
-              Entornos
-            </NavLink>
+        <NavLink className="nav-link text-white fw-semibold" to="/contacto">
+          Contacto
+        </NavLink>
           </li>
-          <li className="nav-item">
-            <NavLink className="nav-link text-white fw-semibold" to="/category/entornos">
-              Contacto
-            </NavLink>
-          </li>
+
         </ul>
-
+        <Link to="/cart" className="text-decoration-none">
         <CartWidget />
+        </Link>
       </div>
     </nav>
   );

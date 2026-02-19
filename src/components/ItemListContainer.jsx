@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getProducts } from "../data/products";
 import ItemList from "../components/ItemList";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../firebase/firebaseConfig";
 
 const ItemListContainer = () => {
   const { categoryId } = useParams();
@@ -9,17 +10,38 @@ const ItemListContainer = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    getProducts(categoryId).then((res) => {
-      setItems(res);
-      setLoading(false);
-    });
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+
+        const colRef = collection(db, "products");
+
+        const q = categoryId
+          ? query(colRef, where("category", "==", categoryId))
+          : colRef;
+
+        const snap = await getDocs(q);
+
+        const list = snap.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+
+        setItems(list);
+      } catch (err) {
+        console.log("Error Firestore:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
   }, [categoryId]);
 
   return (
     <section className="container py-4">
       <h1 className="text-white mb-3">
-        {categoryId ? `Categoría: ${categoryId}` : "Catálogo"}
+        {categoryId ? `Categoría: ${categoryId}` : "Todos los entornos"}
       </h1>
 
       {loading ? (

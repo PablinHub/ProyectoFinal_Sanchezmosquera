@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 
-const ItemCard = ({ id, title, description, price }) => {
+const ItemCard = ({ id, tittle, description, price }) => {
   return (
     <div className="card bg-dark text-white">
       <div className="card-body">
-        <h5>{title}</h5>
+        <h5>{tittle}</h5>
         <p className="text-secondary">{description}</p>
         <p className="fw-bold">${price}</p>
 
